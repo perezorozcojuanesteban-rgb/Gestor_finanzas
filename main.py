@@ -1,3 +1,5 @@
+movimientos = []
+
 while True:
     print("\nGESTOR DE FINANZAS PERSONALES\n")
 
@@ -11,15 +13,41 @@ while True:
 
     match opcion:
         case "1":
-            print("Registrar ingreso")
+            print("\nRegistrar ingreso\n")
+            descripcion = input("Ingrese la descripción del ingreso: ")
+            valor = float(input("Ingrese el valor del ingreso: "))
+            movimientos.append({"tipo": "ingreso", "descripcion": descripcion, "valor": valor})
+            print("Ingreso registrado correctamente\n")
         case "2":
-            print("Registrar gasto")
+            print("\nRegistrar gasto\n")
+            descripcion = input("Ingrese la descripcion del gasto:")
+            valor = float(input("Ingrese el valor de el gasto: "))
+            movimientos.append({"tipo": "gasto", "descripcion": descripcion, "valor": valor})
+            print("Gasto registrado correctamente\n")
         case "3":
-            print("Ver movimientos")
+            print("\nVer movimientos\n  ")
+            if len(movimientos) == 0:
+                print("No hay movimientos registrados.\n")
+            else:
+                for movimiento in movimientos:
+                    print(f"Tipo: {movimiento['tipo']}")
+                    print(f"Descripción: {movimiento['descripcion']}")
+                    print(f"Valor: ${movimiento['valor']}")
+                    print("\n----------------------------\n")
         case "4":
-            print("Consultar saldo")
+            print("\nConsultar saldo\n")
+            total_ingresos = 0
+            total_gastos = 0
+            for movimiento in movimientos:
+                if movimiento["tipo"] == "ingreso":
+                    total_ingresos += movimiento["valor"]
+                elif movimiento["tipo"] == "gasto":
+                    total_gastos += movimiento["valor"]
+            print(f"total de ingresos: +${total_ingresos}")
+            print(f"total de gastos: -${total_gastos}")
+            print(f"Saldo actual: ${total_ingresos - total_gastos}\n")
         case "5":
-            print("Saliendo del gestor de finanzas personales.")
+            print("\nSaliendo del gestor de finanzas personales.\n")
             break
         case _:
-            print("Opción no válida. Por favor, intente nuevamente.")
+            print("\nOpcion no valida, intente nuevamente.\n")
