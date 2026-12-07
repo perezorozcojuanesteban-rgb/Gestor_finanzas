@@ -1,3 +1,6 @@
+import math
+
+
 movimientos = []
 
 def menu():
@@ -10,8 +13,24 @@ def menu():
     print("5. Salir\n")
 
 def registrar_movimiento(tipo):
-    descripcion = input(f"Ingrese la descripción del {tipo}: ")
-    valor = float(input(f"Ingrese el valor del {tipo}: "))
+    descripcion = input(f"Ingrese la descripción del {tipo}: ").strip()
+    if descripcion == "":
+        print("La descripcion no puede estar vacia, intente de nuevo.\n")
+        return
+    elif descripcion.isnumeric():
+        print("La descripcion no puede ser un numero, intente de nuevo.\n")
+        return
+    try:
+        valor = float(input(f"Ingrese el valor del {tipo}: "))
+    except ValueError:
+        print("El valor debe ser un numero.\n")
+        return
+    if not math.isfinite(valor):
+        print("El valor debe ser un numero finito, intente de nuevo.\n")
+        return
+    elif valor <= 0:
+        print("El valor debe ser mayor a 0, intente de nuevo.\n")
+        return
     movimientos.append({"tipo": tipo, "descripcion": descripcion, "valor": valor})
     print(f"{tipo} registrado correctamente\n")
 
@@ -60,4 +79,4 @@ while True:
             print("\nSaliendo del gestor de finanzas personales.\n")
             break
         case _:
-            print("\nOpcion no valida, intente nuevamente.\n")
+            print("\nOpcion no valida, intente nuevamente.\n") 
